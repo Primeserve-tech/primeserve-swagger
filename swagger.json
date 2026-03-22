@@ -1,0 +1,56 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "PrimeServe API (UAT)",
+    "version": "1.0.0",
+    "description": "Test PrimeServe APIs using your API key (UAT)"
+  },
+  "servers": [
+    {
+      "url": "https://apiuat.primeserve.in/"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Apikey"
+      }
+    }
+  },
+  "security": [
+    {
+      "ApiKeyAuth": []
+    }
+  ],
+  "paths": {
+    "/v2/pans/fetch": {
+      "post": {
+        "summary": "Fetch PAN Details",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "pan": {
+                    "type": "string",
+                    "example": "ACXPJ9630J"
+                  }
+                },
+                "required": ["pan"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    }
+  }
+}
